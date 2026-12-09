@@ -1,4 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
@@ -66,18 +65,10 @@ class _RegisterPageState extends State<RegisterPage> {
     });
 
     try {
-      final credential = await FirebaseAuth.instance
-          .createUserWithEmailAndPassword(
-            email: _emailController.text.trim(),
-            password: _passwordController.text,
-          );
-      final user = credential.user;
-      if (user != null) {
-        await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
-          'email': user.email,
-          'createdAt': FieldValue.serverTimestamp(),
-        });
-      }
+      await FirebaseAuth.instance.createUserWithEmailAndPassword(
+        email: _emailController.text.trim(),
+        password: _passwordController.text,
+      );
       if (!mounted) {
         return;
       }
@@ -89,17 +80,6 @@ class _RegisterPageState extends State<RegisterPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(firebaseAuthMessage(error))),
       );
-    } on FirebaseException catch (error) {
-      if (!mounted) {
-        return;
-      }
-      final message = error.code == 'permission-denied'
-          ? 'Account created, but Firestore blocked the profile. Check your Firestore rules.'
-          : (error.message ?? 'Could not save the profile.');
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(message)),
-      );
-      Navigator.pushReplacementNamed(context, '/home');
     } catch (error) {
       if (!mounted) {
         return;
