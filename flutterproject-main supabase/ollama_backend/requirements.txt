@@ -3,3 +3,4 @@ uvicorn[standard]
 httpx
 pymupdf
 python-multipart
+rapidocr_onnxruntime

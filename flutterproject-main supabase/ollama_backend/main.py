@@ -73,6 +73,8 @@ async def chat(request: ChatRequest):
             {"role": "user", "content": brochure.build_prompt(question, passages)},
         ],
         "stream": False,
+        # température 0 : toujours la même réponse, la plus fidèle aux extraits
+        "options": {"temperature": 0},
     }
     try:
         async with httpx.AsyncClient(timeout=180.0) as client:
