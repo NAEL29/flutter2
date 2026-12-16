@@ -30,6 +30,7 @@ class MyApp extends StatelessWidget {
     final isSignedIn = Supabase.instance.client.auth.currentSession != null;
 
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       initialRoute: isSignedIn ? '/home' : '/login',
       routes: {
         '/login': (context) => const LoginPage(),
@@ -50,10 +51,7 @@ class MissingSupabaseConfigApp extends StatelessWidget {
       home: Scaffold(
         appBar: AppBar(
           backgroundColor: const Color(0xFF14247F),
-          title: const Text(
-            'Supabase',
-            style: TextStyle(color: Colors.white),
-          ),
+          title: const Text('Supabase', style: TextStyle(color: Colors.white)),
         ),
         body: const Padding(
           padding: EdgeInsets.all(24),
