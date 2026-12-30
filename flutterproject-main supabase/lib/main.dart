@@ -5,6 +5,8 @@ import 'Screens/ai_chat.page.dart';
 import 'Screens/home.page.dart';
 import 'Screens/login.page.dart';
 import 'Screens/register.page.dart';
+import 'Screens/smart_agent_page.dart';
+import 'Screens/smart_geo_assist_page.dart';
 import 'supabase_config.dart';
 
 Future<void> main() async {
@@ -37,6 +39,8 @@ class MyApp extends StatelessWidget {
         '/register': (context) => const RegisterPage(),
         '/home': (context) => const HomePage(),
         '/ai-chat': (context) => const AIChatPage(),
+        '/smart-geo-assist': (context) => const SmartGeoAssistPage(),
+        '/smart-agent': (context) => const SmartAgentPage(),
       },
     );
   }

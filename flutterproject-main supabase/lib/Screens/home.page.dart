@@ -76,6 +76,25 @@ class HomePage extends StatelessWidget {
                 Navigator.pushNamed(context, '/ai-chat');
               },
             ),
+            Divider(color: Colors.purpleAccent, thickness: 3),
+            ListTile(
+              leading: const Icon(Icons.map_sharp, color: Colors.purpleAccent),
+              title: Text('Smart Geo Assistant'),
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.pushNamed(context, '/smart-geo-assist');
+              },
+            ),
+            Divider(color: Colors.purpleAccent, thickness: 3),
+            ListTile(
+              leading: const Icon(Icons.smart_toy, color: Colors.teal),
+              title: Text('Smart Agent'),
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.pushNamed(context, '/smart-agent');
+              },
+            ),
+            Divider(color: Colors.teal, thickness: 3),
             ListTile(
               leading: Icon(Icons.person_sharp, color: Colors.orange),
               title: Text('Profile'),

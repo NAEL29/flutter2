@@ -1,9 +1,10 @@
 import 'dart:convert';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+
+import '../services/server_url.dart';
 
 class AIChatPage extends StatefulWidget {
   const AIChatPage({super.key});
@@ -13,13 +14,6 @@ class AIChatPage extends StatefulWidget {
 }
 
 class _AIChatPageState extends State<AIChatPage> {
-  static String get serverUrl {
-    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) {
-      return 'http://127.0.0.1:8000';
-    }
-    return 'http://192.168.21.3:8000';
-  }
-
   final TextEditingController _questionController = TextEditingController();
   String _answer = '';
   String _brochureLabel = 'Aucune brochure chargée';
